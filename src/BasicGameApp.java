@@ -37,13 +37,17 @@ public class BasicGameApp implements Runnable {
    public JPanel panel;
    
 	public BufferStrategy bufferStrategy;
+
 	public Image astroPic;
+	public Image astroidPic;
 	public Image galaxyPic;
 
    //Declare the objects used in the program
    //These are things that are made up of more than one variable type
 	public Astronaut astro;
 	public Astronaut astro2;
+	//todo: make a new astroid object, called astroid
+	public Astroid astroid1;
 	public Astronaut astro3;
 	public int RandDy;
 
@@ -68,6 +72,7 @@ public class BasicGameApp implements Runnable {
       //create (construct) the objects needed for the game and load up 
 		astroPic = Toolkit.getDefaultToolkit().getImage("astronaut.png"); //load the picture
 		galaxyPic = Toolkit.getDefaultToolkit().getImage("galaxy.png"); //load the picture
+		astroidPic = Toolkit.getDefaultToolkit().getImage("astroid pic.png"); //load the picture
 
 		astro = new Astronaut(10,100);
 		astro2 = new Astronaut (20,50);
@@ -78,6 +83,7 @@ public class BasicGameApp implements Runnable {
 		astro.dx=5;
 		RandDy = (int) (Math.random() * 10) +1;
 		astro2.dy = RandDy;
+		astroid1 = new Astroid(200, 500);
 		astro3.dy = RandDy;
 
 
@@ -109,6 +115,7 @@ public class BasicGameApp implements Runnable {
       //calls the move( ) code in the objects
 		astro.move();
 		astro2.move();
+		astroid1.move();
 		astro3.move();
 		crashing();
 
@@ -206,6 +213,7 @@ public class BasicGameApp implements Runnable {
 		g.drawImage(astroPic, astro3.xpos, astro3.ypos, astro3.width, astro3.height, null);
 		g.drawRect(astro.hitbox.x, astro.hitbox.y, astro.hitbox.width, astro.hitbox.height);
 		g.drawRect(astro2.hitbox.x, astro2.hitbox.y, astro2.hitbox.width, astro2.hitbox.height);
+		g.drawImage(astroidPic, astroid1.xpos, astroid1.ypos, astroid1.width, astroid1.height, null);
 
 
 
