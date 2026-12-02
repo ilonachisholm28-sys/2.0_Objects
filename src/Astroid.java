@@ -40,6 +40,7 @@ public class Astroid {
 
     //The move method.  Everytime this is run (or "called") the hero's x position and y position change by dx and dy
     public void move() {
+        wrap();
         xpos = xpos + dx;
         ypos = ypos + dy;
         hitbox = new Rectangle(xpos, ypos, width, height);
@@ -47,5 +48,24 @@ public class Astroid {
 
     }
 
+    public void wrap() {
+        if (xpos > 1000 - width) {// makes it so the astroid stops when it hits 1000 x axis
+            xpos = 0;
+        }
 
+        if (xpos < 0) {//whenever it hits zero, it goes back to the 1000
+            xpos = 1000;
+        }
+
+
+        if (ypos > 700 - height) { //y axis and when it hits 700 it goes back to zero, VICE VERSA
+            ypos = 0;
+        }
+
+        if (ypos < 0) {
+            ypos = 700;
+
+
+        }
+    }
 }
